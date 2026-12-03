@@ -90,7 +90,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/father', label: 'Father', icon: '👑', show: isFather },
     { href: '/dashboard/moderator', label: 'Moderator', icon: '🛡️', show: isModerator },
     { href: '/dashboard/father/documents', label: 'Doc Approvals', icon: 'check', show: isParishAdmin },
-    { href: '/dashboard/settings/approvals', label: 'Member Approvals', icon: 'check', show: isParishAdmin },
     { href: '/dashboard/secretary', label: 'Secretary', icon: '📋', show: isSecretary },
     { href: '/dashboard/vice-secretary', label: 'Vice Secretary', icon: '🧠', show: isViceSecretary },
     { href: '/dashboard/organizing-secretary', label: 'Organising Sec', icon: '🚌', show: isOrganising },
@@ -107,9 +106,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/settings/scope', label: 'Structure', icon: '🗂️', show: isParishAdmin },
     { href: '/dashboard/settings/doc-requirements', label: 'Required Docs', icon: '📄', show: isParishAdmin },
     { href: '/dashboard/settings/litany', label: 'Litany', icon: '📿', show: isParishAdmin },
-    { href: '/dashboard/settings/roles', label: 'Roles', icon: '👥', show: isParishAdmin },
     { href: '/dashboard/parish', label: 'Parish', icon: 'shield', show: isParishAdmin },
-    { href: '/dashboard/settings/approvals', label: 'Approvals', icon: 'check', show: isParishAdmin },
   ];
 
   const visible = items.filter((i: any) => i.show);
@@ -151,7 +148,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             }
             const active = pathname === item.href;
             const s: React.CSSProperties = {
-              display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '10px',
+              display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 14px', borderRadius: '12px',
               textDecoration: 'none', fontSize: '14px', color: active ? 'white' : textColor,
               background: active ? '#3b82f6' : 'transparent'
             };
@@ -162,17 +159,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <Link key={item.href} href={item.href} style={s} onClick={() => isMobile && setSidebarOpen(false)}>
                 <Icon name={item.icon} size={18} color={active ? "white" : textColor} />
                 <span style={{ flex: 1 }}>{item.label}</span>
-                {item.badge ? <span style={{ background: '#ef4444', color: 'white', fontSize: '10px', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>{item.badge}</span> : null}
+                {item.badge ? <span style={{ background: '#ef4444', color: 'white', fontSize: '10px', padding: '2px 6px', borderRadius: '12px', fontWeight: 700 }}>{item.badge}</span> : null}
               </Link>
             );
           })}
         </nav>
 
         <div style={{ paddingTop: '16px', marginTop: '16px', borderTop: '1px solid ' + borderColor }}>
-          <button onClick={() => setDarkMode(!darkMode)} style={{ width: '100%', padding: '10px', background: darkMode ? '#334155' : '#e2e8f0', color: textColor, border: 'none', borderRadius: '10px', cursor: 'pointer', marginBottom: '8px', fontSize: '14px' }}>
+          <button onClick={() => setDarkMode(!darkMode)} style={{ width: '100%', padding: '10px', background: darkMode ? '#334155' : '#e2e8f0', color: textColor, border: 'none', borderRadius: '12px', cursor: 'pointer', marginBottom: '8px', fontSize: '14px' }}>
             {darkMode ? '☀️ Light' : '🌙 Dark'}
           </button>
-          <button onClick={async () => { await fetch('/api/auth/signout', { method: 'POST' }); localStorage.removeItem('kinoo_user'); window.location.href = '/'; }} style={{ width: '100%', padding: '10px', background: '#dc2626', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
+          <button onClick={async () => { await fetch('/api/auth/signout', { method: 'POST' }); localStorage.removeItem('kinoo_user'); window.location.href = '/'; }} style={{ width: '100%', padding: '10px', background: '#dc2626', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
             Sign Out
           </button>
         </div>

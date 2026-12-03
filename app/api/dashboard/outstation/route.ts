@@ -13,7 +13,7 @@ const db = await getDB();
 if (!db) return NextResponse.json({ error: "DB failed" }, { status: 500 });
 const user = await db.collection("users").findOne({ _id: new mongoose.Types.ObjectId(userId) });
 if (!user) return NextResponse.json({ error: "Not found" }, { status: 404 });
-const outstation = user.outstation;
+const outstation = req.nextUrl.searchParams.get("outstation") || user.outstation;
 if (!outstation) return NextResponse.json({ error: "No outstation" }, { status: 400 });
 const members = await db.collection("users").find({ outstation, status: "active" }).toArray();
 const events = await db.collection("events").find({ outstation }).sort({ date: -1 }).limit(10).toArray();
