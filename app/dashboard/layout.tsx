@@ -104,6 +104,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/settings/scope', label: 'Structure', icon: '🗂️', show: isParishAdmin },
     { href: '/dashboard/settings/doc-requirements', label: 'Required Docs', icon: '📄', show: isParishAdmin },
     { href: '/dashboard/settings/litany', label: 'Litany', icon: '📿', show: isParishAdmin },
+    { href: '/dashboard/settings/roles', label: 'Roles', icon: '👥', show: isParishAdmin },
   ];
 
   const visible = items.filter((i: any) => i.show);
