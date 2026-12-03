@@ -88,6 +88,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/father', label: 'Father', icon: '👑', show: isFather },
     { href: '/dashboard/moderator', label: 'Moderator', icon: '🛡️', show: isModerator },
     { href: '/dashboard/father/documents', label: 'Doc Approvals', icon: '✅', show: isParishAdmin },
+    { href: '/dashboard/settings/approvals', label: 'Member Approvals', icon: '✅', show: isParishAdmin },
     { href: '/dashboard/secretary', label: 'Secretary', icon: '📋', show: isSecretary },
     { href: '/dashboard/vice-secretary', label: 'Vice Secretary', icon: '🧠', show: isViceSecretary },
     { href: '/dashboard/organizing-secretary', label: 'Organising Sec', icon: '🚌', show: isOrganising },
@@ -105,6 +106,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/settings/doc-requirements', label: 'Required Docs', icon: '📄', show: isParishAdmin },
     { href: '/dashboard/settings/litany', label: 'Litany', icon: '📿', show: isParishAdmin },
     { href: '/dashboard/settings/roles', label: 'Roles', icon: '👥', show: isParishAdmin },
+    { href: '/dashboard/settings/approvals', label: 'Approvals', icon: '✅', show: isParishAdmin },
   ];
 
   const visible = items.filter((i: any) => i.show);

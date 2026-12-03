@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { PRAYERS } from "@/lib/litany-data";
+import { PRAYERS, LITANY_CLOSING } from "@/lib/litany-data";
 import { MYSTERY_SETS } from "@/lib/rosary-content";
 
 const COLORS: any = {
@@ -103,6 +103,18 @@ allSteps.map(i=><div key={i} style={{background:cardBg,borderRadius:16,padding:2
 <button onClick={()=>setStep(clamp(step+1))} disabled={step===totalSteps-1} style={{flex:1,padding:"14px",borderRadius:12,border:"none",background:step===totalSteps-1?"#cbd5e1":colors.accent,color:"white",fontWeight:700,cursor:step===totalSteps-1?"not-allowed":"pointer",fontSize:14}}>{t("Next","Mbele")} →</button>
 </div>
 )}
+</div>
+<div style={{background:cardBg,borderRadius:16,padding:20,marginBottom:16,color:tc,borderLeft:"4px solid "+colors.accent}}>
+<h3 style={{color: colors.accent}}>{t("Lamb of God","Mwanakondoo wa Mungu")}</h3>
+{LITANY_CLOSING.lambOfGod[lang].map((line, i) => (
+  <p key={i} style={{margin: i % 2 === 0 ? "8px 0 0" : "0 0 8px", fontStyle: i % 2 === 0 ? "normal" : "italic", fontWeight: i % 2 === 0 ? 600 : 400}}>{line}</p>
+))}
+<h3 style={{color: colors.accent, marginTop: 16}}>{t("Versicle","Kiitikio")}</h3>
+{LITANY_CLOSING.versicle[lang].map((line, i) => (
+  <p key={i} style={{margin: "4px 0", fontStyle: i === 0 ? "normal" : "italic"}}>{line}</p>
+))}
+<h3 style={{color: colors.accent, marginTop: 16}}>{t("Let us pray","Tuombe")}</h3>
+<p>{LITANY_CLOSING.collect[lang]}</p>
 </div>
 </div>
 );
