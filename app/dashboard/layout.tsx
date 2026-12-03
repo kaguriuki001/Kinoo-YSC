@@ -1,6 +1,9 @@
 "use client";
+import Icon from "@/components/Icon";
 import { useState, useEffect } from "react";
+import Icon from "@/components/Icon";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import { usePathname } from "next/navigation";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -76,7 +79,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const items: any[] = [
     { section: 'MAIN', show: true },
     { href: '/dashboard', label: 'Dashboard', icon: '🏠', show: true },
-    { href: '/dashboard/check-in', label: 'Check-in', icon: '✅', show: true },
+    { href: '/dashboard/check-in', label: 'Check-in', icon: 'check', show: true },
     { href: '/dashboard/documents', label: 'Documents', icon: '📄', show: true },
     { href: '/dashboard/events', label: 'Events', icon: '📅', show: true },
     { href: '/dashboard/messages', label: 'Messages', icon: '💬', show: true },
@@ -88,8 +91,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { section: 'ADMIN CONSOLES', show: isAnyLeader },
     { href: '/dashboard/father', label: 'Father', icon: '👑', show: isFather },
     { href: '/dashboard/moderator', label: 'Moderator', icon: '🛡️', show: isModerator },
-    { href: '/dashboard/father/documents', label: 'Doc Approvals', icon: '✅', show: isParishAdmin },
-    { href: '/dashboard/settings/approvals', label: 'Member Approvals', icon: '✅', show: isParishAdmin },
+    { href: '/dashboard/father/documents', label: 'Doc Approvals', icon: 'check', show: isParishAdmin },
+    { href: '/dashboard/settings/approvals', label: 'Member Approvals', icon: 'check', show: isParishAdmin },
     { href: '/dashboard/secretary', label: 'Secretary', icon: '📋', show: isSecretary },
     { href: '/dashboard/vice-secretary', label: 'Vice Secretary', icon: '🧠', show: isViceSecretary },
     { href: '/dashboard/organizing-secretary', label: 'Organising Sec', icon: '🚌', show: isOrganising },
@@ -102,13 +105,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/minutes.html', label: 'Minutes', icon: '📝', show: isAnyLeader, external: true },
 
     { section: 'SETTINGS', show: isParishAdmin },
-    { href: '/dashboard/settings', label: 'Settings', icon: '⚙️', show: isParishAdmin },
+    { href: '/dashboard/settings', label: 'Settings', icon: 'gear', show: isParishAdmin },
     { href: '/dashboard/settings/scope', label: 'Structure', icon: '🗂️', show: isParishAdmin },
     { href: '/dashboard/settings/doc-requirements', label: 'Required Docs', icon: '📄', show: isParishAdmin },
     { href: '/dashboard/settings/litany', label: 'Litany', icon: '📿', show: isParishAdmin },
     { href: '/dashboard/settings/roles', label: 'Roles', icon: '👥', show: isParishAdmin },
-    { href: '/dashboard/parish', label: 'Parish', icon: '⛪', show: isParishAdmin },
-    { href: '/dashboard/settings/approvals', label: 'Approvals', icon: '✅', show: isParishAdmin },
+    { href: '/dashboard/parish', label: 'Parish', icon: 'shield', show: isParishAdmin },
+    { href: '/dashboard/settings/approvals', label: 'Approvals', icon: 'check', show: isParishAdmin },
   ];
 
   const visible = items.filter((i: any) => i.show);
@@ -133,7 +136,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <aside style={sidebarStyle}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
           <h2 style={{ fontSize: '18px', fontWeight: 'bold' }}>Kinoo YSC</h2>
-          {isMobile && <button onClick={() => setSidebarOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: textColor }}>✕</button>}
+          {isMobile && <button onClick={() => setSidebarOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: textColor }}><Icon name="close" size={20} /></button>}
         </div>
 
         {user && (
@@ -155,11 +158,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               background: active ? '#3b82f6' : 'transparent'
             };
             if (item.external) {
-              return <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" style={s}><span>{item.icon}</span><span>{item.label} ↗</span></a>;
+              return <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" style={s}><Icon name={item.icon} size={18} color={active ? "white" : textColor} /><span>{item.label} ↗</span></a>;
             }
             return (
               <Link key={item.href} href={item.href} style={s} onClick={() => isMobile && setSidebarOpen(false)}>
-                <span>{item.icon}</span>
+                <Icon name={item.icon} size={18} color={active ? "white" : textColor} />
                 <span style={{ flex: 1 }}>{item.label}</span>
                 {item.badge ? <span style={{ background: '#ef4444', color: 'white', fontSize: '10px', padding: '2px 6px', borderRadius: '10px', fontWeight: 700 }}>{item.badge}</span> : null}
               </Link>
@@ -180,7 +183,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         {isMobile && (
           <header style={{ position: 'sticky', top: 0, zIndex: 50, background: bgColor, borderBottom: '1px solid ' + borderColor, padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <button onClick={() => setSidebarOpen(true)} style={{ background: 'none', border: 'none', fontSize: '24px', cursor: 'pointer', color: textColor }}>☰</button>
+            <button onClick={() => setSidebarOpen(true)} style={{ background: "none", border: "none", cursor: "pointer", color: textColor }}><Icon name="menu" size={24} /></button>
             <h1 style={{ fontSize: '16px', fontWeight: 700, color: textColor }}>Kinoo YSC</h1>
           </header>
         )}
