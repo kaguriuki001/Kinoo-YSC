@@ -10,3 +10,5 @@ tsconfig.tsbuildinfo
 *.bak
 kinoo-backup-*.tar.gz
 backup-db-*/
+kinoo-backup-*.tar.gz
+backup-db-*/
