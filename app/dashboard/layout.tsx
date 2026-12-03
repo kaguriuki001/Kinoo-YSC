@@ -82,6 +82,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/messages', label: 'Messages', icon: '💬', show: true },
     { href: '/dashboard/notifications', label: 'Alerts', icon: '🔔', show: true, badge: notifCount },
     { href: '/dashboard/profile', label: 'Profile', icon: '👤', show: true },
+    { href: '/dashboard/rosary', label: 'Rosary', icon: '📿', show: true },
 
     { section: 'ADMIN CONSOLES', show: isAnyLeader },
     { href: '/dashboard/father', label: 'Father', icon: '👑', show: isFather },
@@ -102,6 +103,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/settings', label: 'Settings', icon: '⚙️', show: isParishAdmin },
     { href: '/dashboard/settings/scope', label: 'Structure', icon: '🗂️', show: isParishAdmin },
     { href: '/dashboard/settings/doc-requirements', label: 'Required Docs', icon: '📄', show: isParishAdmin },
+    { href: '/dashboard/settings/litany', label: 'Litany', icon: '📿', show: isParishAdmin },
   ];
 
   const visible = items.filter((i: any) => i.show);
