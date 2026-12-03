@@ -1,9 +1,7 @@
 "use client";
 import Icon from "@/components/Icon";
 import { useState, useEffect } from "react";
-import Icon from "@/components/Icon";
 import Link from "next/link";
-import Icon from "@/components/Icon";
 import { usePathname } from "next/navigation";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
