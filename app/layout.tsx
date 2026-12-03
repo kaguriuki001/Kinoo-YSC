@@ -13,11 +13,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#3b82f6" />
-      </head>
+      <script dangerouslySetInnerHTML={{__html:"if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}"}} /></head>
       <body>
         {children}
         <Toaster position="top-center" richColors />
-        <script dangerouslySetInnerHTML={{__html:"if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}"}} />
       </body>
     </html>
   );
