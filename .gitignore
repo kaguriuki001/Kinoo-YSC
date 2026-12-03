@@ -8,3 +8,5 @@ node_modules/
 tsconfig.tsbuildinfo
 *.bak
 *.bak
+kinoo-backup-*.tar.gz
+backup-db-*/
