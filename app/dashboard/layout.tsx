@@ -83,6 +83,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/notifications', label: 'Alerts', icon: '🔔', show: true, badge: notifCount },
     { href: '/dashboard/profile', label: 'Profile', icon: '👤', show: true },
     { href: '/dashboard/rosary', label: 'Rosary', icon: '📿', show: true },
+    { href: '/dashboard/outstation', label: 'Outstation', icon: '🏘️', show: true },
 
     { section: 'ADMIN CONSOLES', show: isAnyLeader },
     { href: '/dashboard/father', label: 'Father', icon: '👑', show: isFather },
@@ -106,6 +107,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard/settings/doc-requirements', label: 'Required Docs', icon: '📄', show: isParishAdmin },
     { href: '/dashboard/settings/litany', label: 'Litany', icon: '📿', show: isParishAdmin },
     { href: '/dashboard/settings/roles', label: 'Roles', icon: '👥', show: isParishAdmin },
+    { href: '/dashboard/parish', label: 'Parish', icon: '⛪', show: isParishAdmin },
     { href: '/dashboard/settings/approvals', label: 'Approvals', icon: '✅', show: isParishAdmin },
   ];
 
@@ -118,7 +120,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     borderRight: '1px solid ' + borderColor, height: '100vh', overflowY: 'auto',
     position: isMobile ? 'fixed' : 'sticky', top: 0, left: 0, zIndex: 100,
     transform: isMobile ? (sidebarOpen ? 'translateX(0)' : 'translateX(-100%)') : 'translateX(0)',
-    transition: 'transform 0.25s', display: 'flex', flexDirection: 'column', padding: '16px 12px',
+    transition: 'all 0.2s ease', display: 'flex', flexDirection: 'column', padding: '16px 12px',
     boxShadow: isMobile && sidebarOpen ? '4px 0 20px rgba(0,0,0,0.3)' : 'none'
   };
 
@@ -148,7 +150,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             }
             const active = pathname === item.href;
             const s: React.CSSProperties = {
-              display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '8px',
+              display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 12px', borderRadius: '10px',
               textDecoration: 'none', fontSize: '14px', color: active ? 'white' : textColor,
               background: active ? '#3b82f6' : 'transparent'
             };
@@ -166,10 +168,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </nav>
 
         <div style={{ paddingTop: '16px', marginTop: '16px', borderTop: '1px solid ' + borderColor }}>
-          <button onClick={() => setDarkMode(!darkMode)} style={{ width: '100%', padding: '10px', background: darkMode ? '#334155' : '#e2e8f0', color: textColor, border: 'none', borderRadius: '8px', cursor: 'pointer', marginBottom: '8px', fontSize: '14px' }}>
+          <button onClick={() => setDarkMode(!darkMode)} style={{ width: '100%', padding: '10px', background: darkMode ? '#334155' : '#e2e8f0', color: textColor, border: 'none', borderRadius: '10px', cursor: 'pointer', marginBottom: '8px', fontSize: '14px' }}>
             {darkMode ? '☀️ Light' : '🌙 Dark'}
           </button>
-          <button onClick={async () => { await fetch('/api/auth/signout', { method: 'POST' }); localStorage.removeItem('kinoo_user'); window.location.href = '/'; }} style={{ width: '100%', padding: '10px', background: '#dc2626', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
+          <button onClick={async () => { await fetch('/api/auth/signout', { method: 'POST' }); localStorage.removeItem('kinoo_user'); window.location.href = '/'; }} style={{ width: '100%', padding: '10px', background: '#dc2626', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
             Sign Out
           </button>
         </div>

@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Toaster position="top-center" richColors />
-      </body>
+      <script dangerouslySetInnerHTML={{__html:"if(navigator.serviceWorker){window.addEventListener(\"load\",function(){navigator.serviceWorker.register(\"/sw.js\").catch(function(){})})}"}} /></body>
     </html>
   );
 }
