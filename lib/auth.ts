@@ -91,3 +91,6 @@ export const authOptions: any = {
 
 const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST };
+    if (user.status !== "active") {
+      throw new Error("Your account is pending approval. Please contact a Moderator.");
+    }

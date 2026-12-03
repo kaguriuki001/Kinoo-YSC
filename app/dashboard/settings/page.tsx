@@ -108,7 +108,7 @@ export default function SettingsPage() {
 
   return (
     <div style={{ color: text, padding: "10px", paddingBottom: "80px" }}>
-      <h1 style={{ fontSize: "26px", marginBottom: "20px" }}>⚙️ Settings</h1>
+      <h1 style={{ fontSize: "26px", marginBottom: "20px" }}>Settings</h1>
 
       <div style={{ display: "flex", gap: "6px", overflowX: "auto", marginBottom: "20px", paddingBottom: "5px" }}>
         {visibleTabs.map(t => (
