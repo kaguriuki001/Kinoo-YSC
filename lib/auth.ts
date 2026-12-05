@@ -10,19 +10,22 @@ export const authOptions: any = {
       credentials: { identifier: { type: "text" }, password: { type: "password" } },
       async authorize(credentials: any) {
         if (!credentials?.identifier || !credentials?.password) return null;
+        
         const uri = process.env.MONGODB_URI || "";
         if (mongoose.connection.readyState === 0) await mongoose.connect(uri, { bufferCommands: false });
         const db = mongoose.connection.db;
         
+        // Find the user
         const user = await db.collection("users").findOne({
           $or: [{ phone: credentials.identifier }, { fullName: credentials.identifier }]
         });
         if (!user) return null;
         
+        // Verify password
         const isValid = await bcrypt.compare(credentials.password, user.passwordHash);
         if (!isValid) return null;
         
-        // SAFE PENDING CHECK
+        // BLOCK PENDING USERS HERE (Safe, inside authorize)
         if (user.status !== "active") {
           throw new Error("Your account is pending approval. Please contact a Moderator.");
         }
@@ -33,11 +36,21 @@ export const authOptions: any = {
   ],
   callbacks: {
     async jwt({ token, user }: any) {
-      if (user) { token.id = user.id; token.roles = user.roles; token.outstation = user.outstation; token.phone = user.phone; }
+      if (user) { 
+        token.id = user.id; 
+        token.roles = user.roles; 
+        token.outstation = user.outstation; 
+        token.phone = user.phone; 
+      }
       return token;
     },
     async session({ session, token }: any) {
-      if (session.user) { session.user.id = token.id; session.user.roles = token.roles; session.user.outstation = token.outstation; session.user.phone = token.phone; }
+      if (session.user) { 
+        session.user.id = token.id; 
+        session.user.roles = token.roles; 
+        session.user.outstation = token.outstation; 
+        session.user.phone = token.phone; 
+      }
       return session;
     }
   },
