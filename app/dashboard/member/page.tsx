@@ -62,7 +62,7 @@ export default function MemberPage() {
 
       {/* Home Tab */}
       {activeTab === "home" && (
-        <div style={{ padding: '20px', background: 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
+        <div style={{ padding: '20px', background: darkMode ? '#1e293b' : 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
           <h2>Welcome to Kinoo YSC</h2>
           <p style={{ color: '#666' }}>Access events, contribute, and view attendance from here.</p>
         </div>
@@ -70,7 +70,7 @@ export default function MemberPage() {
 
       {/* Events Tab */}
       {activeTab === "events" && (
-        <div style={{ padding: '20px', background: 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
+        <div style={{ padding: '20px', background: darkMode ? '#1e293b' : 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
           <h2>Upcoming Events</h2>
           {events.length === 0 ? (
             <p style={{ color: '#666' }}>No upcoming events.</p>
@@ -89,7 +89,7 @@ export default function MemberPage() {
 
       {/* Giving Tab */}
       {activeTab === "giving" && (
-        <div style={{ padding: '20px', background: 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
+        <div style={{ padding: '20px', background: darkMode ? '#1e293b' : 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
           <h2>Contribute</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '300px' }}>
             <select value={purpose} onChange={(e) => setPurpose(e.target.value)} style={{ padding: '10px', borderRadius: '5px', border: '1px solid #ddd' }}>
@@ -109,7 +109,7 @@ export default function MemberPage() {
 
       {/* Members Tab */}
       {activeTab === "members" && (
-        <div style={{ padding: '20px', background: 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
+        <div style={{ padding: '20px', background: darkMode ? '#1e293b' : 'white', borderRadius: '8px', border: '1px solid #ddd' }}>
           <h2>Members List ({members.length})</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
