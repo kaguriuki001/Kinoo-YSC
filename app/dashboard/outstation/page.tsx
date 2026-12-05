@@ -69,7 +69,7 @@ export default function OutstationPage() {
           <select 
             value={selected} 
             onChange={e => setSelected(e.target.value)}
-            style={{ padding: "10px 16px", borderRadius: 8, border: "1px solid #cbd5e1", background: "white", fontSize: 14, fontWeight: 600 }}
+            style={{ padding: "10px 16px", borderRadius: 8, border: "1px solid #cbd5e1", background: darkMode ? "#1e293b" : "white", fontSize: 14, fontWeight: 600 }}
           >
             {ALL_OUTSTATIONS.map(o => <option key={o} value={o}>{o}</option>)}
           </select>
@@ -83,7 +83,7 @@ export default function OutstationPage() {
       ) : data ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           
-          <div style={{ background: "white", borderRadius: 12, padding: 20, border: "1px solid #e5e7eb" }}>
+          <div style={{ background: darkMode ? "#1e293b" : "white", borderRadius: 12, padding: 20, border: "1px solid #e5e7eb" }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16 }}>{data.outstation} Leaders</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
               {leaders.length === 0 ? <p style={{ opacity: 0.6, fontSize: 13 }}>No leaders assigned yet.</p> : leaders.map((m: any) => (
@@ -98,7 +98,7 @@ export default function OutstationPage() {
             </div>
           </div>
 
-          <div style={{ background: "white", borderRadius: 12, padding: 20, border: "1px solid #e5e7eb" }}>
+          <div style={{ background: darkMode ? "#1e293b" : "white", borderRadius: 12, padding: 20, border: "1px solid #e5e7eb" }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16 }}>Members ({regularMembers.length})</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 10 }}>
               {regularMembers.map((m: any) => (
@@ -110,7 +110,7 @@ export default function OutstationPage() {
             </div>
           </div>
 
-          <div style={{ background: "white", borderRadius: 12, padding: 20, border: "1px solid #e5e7eb" }}>
+          <div style={{ background: darkMode ? "#1e293b" : "white", borderRadius: 12, padding: 20, border: "1px solid #e5e7eb" }}>
             <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16 }}>Recent Events</h2>
             {data.events.length === 0 ? <p style={{ opacity: 0.6, fontSize: 13 }}>No events found for this outstation.</p> : (
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
